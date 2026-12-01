@@ -496,7 +496,7 @@ gvp-19563,1430,,Sheveluch eruption (VEI 4),nature,ASIA_EAST,approx,,"Global Volc
 gvp-19565,1652,,Sheveluch eruption (VEI 5),nature,ASIA_EAST,approx,11,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=300270
 gvp-19572,1854-02-18,,Sheveluch eruption (VEI 5),nature,ASIA_EAST,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=300270
 gvp-19579,1964-11-12,,Sheveluch eruption (VEI 4),nature,ASIA_EAST,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=300270
-gvp-19594,1999-08-15,2026-03-25,Sheveluch eruption (VEI 4),nature,ASIA_EAST,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=300270
+gvp-19594,1999-08-15,2026-11-11,Sheveluch eruption (VEI 4),nature,ASIA_EAST,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=300270
 gvp-19614,850,,Kinenin eruption (VEI 4),nature,ASIA_EAST,approx,50,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=300551
 gvp-19641,2155 BC,,Changbaishan eruption (VEI 4),nature,ASIA_EAST,approx,90,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=305060
 gvp-19643,180 BC,,Changbaishan eruption (VEI 4),nature,ASIA_EAST,approx,80,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=305060
@@ -586,6 +586,6 @@ gvp-22513,2017-06-06,2018-10-31,Semeru eruption (VEI 4),nature,ASIA_SOUTH,exact,
 gvp-22524,396 BC,,Corbetti eruption (VEI 5),nature,AFRICA,approx,38,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=221290
 gvp-22556,2023-12-23,2025-10-18,Lewotobi eruption (VEI 4),nature,ASIA_SOUTH,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=264180
 gvp-22562,2024-04-16,2024-05-07,Ruang eruption (VEI 4),nature,ASIA_SOUTH,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=267010
-gvp-22578,2018-06-10,2026-03-16,Manam eruption (VEI 4),nature,ASIA_SOUTH,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=251020
-gvp-22616,2019-02-24,2026-03-25,Semeru eruption (VEI 4),nature,ASIA_SOUTH,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=263300
+gvp-22578,2018-06-10,2026-11-15,Manam eruption (VEI 4),nature,ASIA_SOUTH,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=251020
+gvp-22616,2019-02-24,2026-11-11,Semeru eruption (VEI 4),nature,ASIA_SOUTH,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=263300
 gvp-22631,2025-11-23,,Hayli Gubbi eruption (VEI 4),nature,MIDDLE_EAST,exact,,"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution",https://volcano.si.edu/volcano.cfm?vn=221091
