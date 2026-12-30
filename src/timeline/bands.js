@@ -58,6 +58,8 @@ export function createChart(container, options = {}) {
   naviBand.append("rect").attr("class", "navi-bg").attr("height", naviHeight);
   const naviItems = naviBand.append("g").attr("class", "navi-items");
   const brushGroup = naviBand.append("g").attr("class", "navi-brush");
+  // Above the brush so the ruler stays visible over the selection rect.
+  const naviCursorLayer = naviBand.append("g").attr("class", "cursor-layer");
 
   function resize() {
     width = container.clientWidth || 960;
@@ -99,6 +101,7 @@ export function createChart(container, options = {}) {
     brushGroup,
     overlay,
     cursorLayer,
+    naviCursorLayer,
     mainScale,
     naviScale,
     get width() {
