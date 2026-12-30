@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "ingest:gvp": "node scripts/ingest-gvp.mjs"
+    "ingest:gvp": "node scripts/ingest-gvp.mjs",
+    "generate:okf": "node scripts/generate-okf.mjs"
   },
   "dependencies": {
     "d3-array": "^3.2.4",
