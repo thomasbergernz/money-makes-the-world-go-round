@@ -12,6 +12,7 @@ npx vitest run test/year.test.js          # one file
 npx vitest run -t "rejects the bare-minus" # one test by name
 npm run build        # static bundle in dist/ (relative base, subpath-safe)
 npm run ingest:gvp   # regenerate the committed bulk volcano layer
+npm run generate:okf # regenerate knowledge/events/ after editing an exported event
 ```
 
 ## What this is
@@ -127,6 +128,11 @@ browser.
   The wording everywhere is "follows", never "caused by". Links are
   chronologically monotonic — a follower never starts before its target, at
   year granularity — also test-enforced.
+- **`knowledge/events/` is derived, never a source.** `scripts/generate-okf.mjs`
+  renders the clusters in `CLUSTER_ROOTS` from the curated CSVs as OKF concepts,
+  and `test/okf.test.js` fails when they drift. Edit the CSV and regenerate. Only
+  `status`, `verified` and the text below the notes marker are hand-owned. The
+  app never reads this directory, and bulk layers are never exported.
 - **Curated events win id collisions.** `dedupeById` is first-wins and curated
   datasets load first, so a bulk layer can never double a hand-curated event.
   `ingest-gvp.mjs` also skips eruptions already present in `nature.csv`, matched

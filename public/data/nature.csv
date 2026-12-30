@@ -44,8 +44,8 @@ lisbon-earthquake,1755-11-01,,Lisbon earthquake and tsunami,nature,EUROPE,exact,
 bengal-famine-1770,1770,1771,Great Bengal famine,nature,ASIA_SOUTH,year,,East India Company records,,
 laki-eruption,1783-06-08,1784-02-07,Laki fissure eruption,nature,EUROPE,exact,,Icelandic and European records,,
 dalton-minimum,1790,1830,Dalton solar minimum,nature,GLOBAL,approx,5,Sunspot records,,
-tambora-eruption,1815-04-05,1815-07-15,Mount Tambora eruption,nature,ASIA_SOUTH,exact,,Smithsonian Global Volcanism Program,,
-year-without-a-summer,1816,1816,Year Without a Summer,nature,GLOBAL,year,,Instrumental and harvest records,,tambora-eruption
+tambora-eruption,1815-04-05,1815-07-15,Mount Tambora eruption,nature,ASIA_SOUTH,exact,,"Raible et al. 2016, WIREs Climate Change 7:569-589 (climactic phase 10-11 April); start and end dates from Smithsonian Global Volcanism Program",https://doi.org/10.1002/wcc.407,
+year-without-a-summer,1816,1816,Year Without a Summer,nature,GLOBAL,year,,"Raible et al. 2016, WIREs Climate Change 7:569-589 (review of instrumental and proxy records)",https://doi.org/10.1002/wcc.407,tambora-eruption
 european-subsistence-crisis-1816,1816,1819,European subsistence crisis and typhus epidemic,nature,EUROPE,year,,Harvest and mortality records,,year-without-a-summer
 new-england-cold-1816,1816,1816,Frosts every month in New England,nature,AMERICAS,year,,Farm and weather diaries,,year-without-a-summer
 china-yunnan-famine-1815,1815,1817,Yunnan famine after the Tambora winter,nature,ASIA_EAST,year,,Qing local gazetteers,,tambora-eruption
