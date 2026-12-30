@@ -5,7 +5,8 @@ import { brushX } from "d3-brush";
 /**
  * @param {import("d3-selection").Selection} group where the brush lives
  * @param {{width: number, height: number, x: (year: number) => number,
- *          invert: (px: number) => number, onDomain: (domain: [number, number]|null) => void}} options
+ *          invert: (px: number) => number,
+ *          onDomain: (domain: [number, number]|null, isFinal: boolean, sourceEvent?: Event) => void}} options
  * @returns {{setDomain: (domain: [number, number]|null) => void, resize: () => void}}
  */
 export function attachBrush(group, { width, height, x, invert, onDomain }) {
@@ -22,7 +23,11 @@ export function attachBrush(group, { width, height, x, invert, onDomain }) {
       // `end` means the drag is over, which is when it is safe to reflow lane
       // heights — doing that mid-drag would make the lanes jump under the
       // pointer that is driving them.
-      onDomain(event.selection ? event.selection.map(invert) : null, event.type === "end");
+      onDomain(
+        event.selection ? event.selection.map(invert) : null,
+        event.type === "end",
+        event.sourceEvent,
+      );
     });
 
   group.call(brush);

@@ -152,8 +152,35 @@ export function createTimeline(container, options = {}) {
 
   // --- cursor --------------------------------------------------------------
 
-  const cursorLine = chart.cursorLayer.append("line").attr("class", "cursor-line").attr("y1", 0);
-  const cursorLabel = chart.cursorLayer.append("text").attr("class", "cursor-label");
+  /** A vertical line with its year, drawn in one band's own pixel space. */
+  function createRuler(layer, height) {
+    const line = layer.append("line").attr("class", "cursor-line").attr("y1", 0).attr("y2", height);
+    const label = layer.append("text").attr("class", "cursor-label").attr("y", 11);
+    const ruler = {
+      show(px, year) {
+        const flip = px > chart.plotWidth - 60;
+        line.attr("x1", px).attr("x2", px).style("display", null);
+        label
+          .attr("x", flip ? px - 4 : px + 4)
+          .attr("text-anchor", flip ? "end" : "start")
+          .text(formatYear(year))
+          .style("display", null);
+      },
+      hide() {
+        line.style("display", "none");
+        label.style("display", "none");
+      },
+    };
+    ruler.hide();
+    return ruler;
+  }
+
+  const mainRuler = createRuler(chart.cursorLayer, chart.mainHeight);
+  const naviRuler = createRuler(chart.naviCursorLayer, chart.naviHeight);
+
+  /** Years covered by the cursor's pixel hit radius at a scale's zoom. */
+  const hitTolerance = (scale) =>
+    Math.abs(scale.invert(CURSOR_HIT_RADIUS_PX) - scale.invert(0));
 
   /**
    * The event under a point, found geometrically rather than by hit-testing the
@@ -177,23 +204,32 @@ export function createTimeline(container, options = {}) {
 
   function moveCursor(px, py, clientX, clientY) {
     const year = chart.mainScale.invert(px);
-    const tolerance = Math.abs(
-      chart.mainScale.invert(CURSOR_HIT_RADIUS_PX) - chart.mainScale.invert(0),
-    );
-    cursorLine.attr("x1", px).attr("x2", px).attr("y2", chart.mainHeight).style("display", null);
-    cursorLabel
-      .attr("x", px + 4)
-      .attr("y", 11)
-      .attr("text-anchor", px > chart.plotWidth - 60 ? "end" : "start")
-      .text(formatYear(year))
-      .style("display", null);
+    const tolerance = hitTolerance(chart.mainScale);
+    mainRuler.show(px, year);
     onCursor({ year, groups: eventsAt(windowed, year, { tolerance }) });
     onHover(eventUnder(px, py, year, tolerance), { x: clientX, y: clientY });
   }
 
+  /**
+   * The same moment, pointed at on the navigation band. The detail band shows
+   * its ruler only while that year is in its window: pinning it to an edge
+   * would mark a year the reader is not pointing at. The events come from the
+   * whole filtered corpus, because the pointer can be outside the window.
+   */
+  function moveNaviCursor(event) {
+    const [x] = pointer(event, chart.brushGroup.node());
+    const px = Math.max(0, Math.min(chart.plotWidth, x));
+    const year = chart.naviScale.invert(px);
+    const [lo, hi] = chart.mainScale.domain();
+    naviRuler.show(px, year);
+    if (year >= lo && year <= hi) mainRuler.show(chart.mainScale(year), year);
+    else mainRuler.hide();
+    onCursor({ year, groups: eventsAt(visible, year, { tolerance: hitTolerance(chart.naviScale) }) });
+  }
+
   function hideCursor() {
-    cursorLine.style("display", "none");
-    cursorLabel.style("display", "none");
+    mainRuler.hide();
+    naviRuler.hide();
     onCursor(null);
     onHover(null, { x: 0, y: 0 });
   }
@@ -205,6 +241,9 @@ export function createTimeline(container, options = {}) {
     })
     .on("mouseleave", hideCursor);
 
+  // Bound to the group, which outlives the brush being re-attached on resize.
+  chart.brushGroup.on("mousemove.ruler", moveNaviCursor).on("mouseleave.ruler", hideCursor);
+
   // --- brush ---------------------------------------------------------------
 
   function attach() {
@@ -213,10 +252,18 @@ export function createTimeline(container, options = {}) {
       height: chart.naviHeight,
       x: (year) => chart.naviScale(year),
       invert: (px) => chart.naviScale.invert(px),
-      onDomain(domain, isFinal) {
+      onDomain(domain, isFinal, sourceEvent) {
         chart.mainScale.domain(domain ?? chart.naviScale.domain());
         if (isFinal) rebuildLanes();
         chart.redraw();
+        // d3-brush swallows mousemove during a drag, so the ruler follows the
+        // brush's own events, after the detail scale has moved. A drag may end
+        // outside the band, where no mouseleave is left to clear the ruler.
+        if (!(sourceEvent instanceof MouseEvent)) return;
+        const [px, py] = pointer(sourceEvent, chart.brushGroup.node());
+        const outside = px < 0 || px > chart.plotWidth || py < 0 || py > chart.naviHeight;
+        if (isFinal && outside) hideCursor();
+        else moveNaviCursor(sourceEvent);
       },
     });
   }
